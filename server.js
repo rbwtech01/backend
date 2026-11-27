@@ -3,6 +3,8 @@ import "dotenv/config";
 import express from "express";
 import connectDB from "./config/db.js";
 import transactionRoutes from "./routes/transactionRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
+import budgetRoutes from "./routes/budgetRoutes.js";
 import cors from "cors";
 
 const app = express();
@@ -22,6 +24,8 @@ app.use(express.json());
 
 // Routes
 app.use("/api/transactions", transactionRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/budgets", budgetRoutes);
 
 app.get("/", (req, res) => {
   res.json({
